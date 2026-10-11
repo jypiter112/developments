@@ -25,11 +25,11 @@ kernel/entry.o: kernel/entry.asm
 kernel/kernel.bin: $(OBJS) kernel/kernel.ld
 	ld -m elf_i386 -T kernel/kernel.ld --oformat binary $(OBJS) -o $@
 
-run: os.img
+run_legacy: os.img
 	qemu-system-i386 -drive format=raw,file=os.img
 
 # run with disk image as a slave
-run_data: os.img data.img
+run: os.img data.img
 	qemu-system-i386 -drive format=raw,file=os.img,if=ide,index=0 -drive file=data.img,format=raw,if=ide,index=1
 
 # run and clean disk image as a slave 

@@ -2,7 +2,7 @@
 #include "jyp.h"
 #include "keyboard.h"
 #include "vga.h"
-#include "ata.h"
+#include "ide.h"
 #include <stdint.h>
 
 void kgetline(char *buf, int max) {
@@ -24,10 +24,17 @@ void kgetline(char *buf, int max) {
     }
   }
 }
+// passes to vga_clear()
+void kcls(){
+  vga_clear();
+}
 
 // returns 1 when equal, 0 when not equal
 int kstrcmpr(const char *s1, const char *s2, size_t strlen) {
-  for (int i = 0; i < strlen; i++) {
+  if(kstrlen(s1) != kstrlen(s2)){
+    return 0;
+  }
+  for (size_t i = 0; i < strlen; i++) {
     if (s1[i] != s2[i]) {
       return 0;
     }
@@ -43,11 +50,48 @@ int kstrlen(const char *s) {
   return len;
 }
 
-// unsafe
+// unsafe, prints with default color = grey
 void kprintf(const char* str){
   const uint8_t color = 0x0F; 
   vga_puts(str, color);
-  vga_putc('\n', color);
+}
+// unsafe, kprintf with color
+void kprintfc(const char* str, const uint8_t clr){
+  vga_puts(str, clr);
+}
+
+void kprint_help_msg(){
+  kprintf("Help? Available commands\n");
+  kprintf("help - help\n");
+  kprintf("cls - clears the screen\n");
+  kprintf("jpy - jyp\n");
+  kprintf("testread - reads drive1 sector0 and sectro1\n");
+}
+// to be implemented more
+void kerror(const char* msg){
+  kprintfc(msg, 0x04); // 0x04 = red i think
+}
+
+// returns 0 on success, -1 on fail
+// TODO: implement implementation, so far just a text function that prints stuff to screen
+int read_drive(uint8_t drive, uint32_t lba, uint32_t n){
+  uint8_t buf[n*SECTOR_SIZE];
+  if(ide_read_s(DRIVE_SLAVE, 0, n, buf) < 0){
+    kerror("Error reading DRIVE_SLAVE.\n");
+    return -1;
+  }
+  // print sector 0 and sector 1
+  kprintf("Sector0:\n");
+  for(int i = 0; i <= 511; i++){
+    vga_putc(buf[i], 0x0F);
+  }
+  kprintf("\n\nSector1:\n");
+
+  for(int i = 512; i < (n*SECTOR_SIZE); i++){
+    vga_putc(buf[i], 0x0F);
+  }
+  kprintf("\n");
+  return 0;
 }
 
 // TODO: move to some input handler
@@ -57,20 +101,25 @@ void khandle_input(const char *input) {
   if (input_len == 0) {
     return;
   }
+  if(kstrcmpr(input, "help", input_len)){
+    kprint_help_msg();
+    return;
+  }
   // implement something better than this...
   if (kstrcmpr(input, "jyp", input_len)) {
     do_jyp();
+    return;
+  }
+  if(kstrcmpr(input, "cls", input_len)){
+    kcls();
+    return;
   }
   if(kstrcmpr(input, "testread", input_len)){
-    uint8_t disk1_sector0[512];
-    ata_read(1, 0, 1, disk1_sector0);
-    
-    // null terminate just in case
-    disk1_sector0[511] = 0;
-    kprintf((const char*)disk1_sector0);
+    read_drive(1, 0, 2);
+    return;
   }
   else {
-    kprintf("Unknown command");
+    kprintf("Unknown command\n");
   }
 }
 
@@ -103,4 +152,18 @@ void *kmemcpy(void *dest, const void *src, size_t n){
     d[i] = s[i];
   }
   return dest;
+}
+
+void khlt(){
+  __asm__ volatile("hlt");
+}
+void kinterrupt(){
+  __asm__ volatile ("cli" : : : "memory");
+}
+void kpanic(const char* msg){
+  kinterrupt();
+  kprintfc("KERNEL PANIC\n", 0x04);
+  kprintfc(msg, 0x04);
+  // stack trace here or something
+  for(;;) khlt(); // infinite hlt
 }

@@ -2,6 +2,15 @@
 #include <stdint.h>
 #include "ata.h"
 
+/*
+    Function: first iteration of error handling in ATA driver
+    Used to recover from illegal state.
+    Call after error happens
+    No return
+*/ 
+static void ata_recover(){
+    outb(ATA_CTRL, 0x04); // recover from error
+}
 // TODO: implement check to ST_ERR bit in between functions, to avoid hang
 /*
     Function: waits until ATA drive is finished
@@ -18,10 +27,12 @@ static int ata_wait(int n_drq){
     uint8_t s;
     while((s = inb(ATA_CMD)) & ST_BSY); // waits until drive clears its busy bit
     if(s & (ST_ERR | ST_DF)){
+        ata_recover();
         return -1;
     }
     // checks if drive st request bit since if n_drq == 1, then we are requesting something
     if(n_drq && !(s & ST_DRQ)){
+        ata_recover();
         return -1;
     }
     return 0;

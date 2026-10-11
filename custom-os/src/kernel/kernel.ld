@@ -13,3 +13,6 @@ SECTIONS {
 
     /DISCARD/ : { *(.eh_frame*) *(.note*) *(.comment) }
 }
+
+/* KERNEL_ADDR + KERNEL_MAX_SIZE in include/memory.h */
+ASSERT(__bss_end <= 0x3800, "kernel exceeds KERNEL_MAX_SIZE");

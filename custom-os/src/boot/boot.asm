@@ -1,8 +1,14 @@
 [bits 16]
 [org 0x7C00]
 
-KERNEL_ADDR     equ 0x1000
-KERNEL_SECTORS  equ 20              ; 10 KB, raise if your kernel grows
+; Must match include/memory.h
+KERNEL_ADDR         equ 0x1000
+KERNEL_SECTORS      equ 20              ; KERNEL_MAX_SIZE / 512 = 10 KB
+KERNEL_MAX_SIZE     equ KERNEL_SECTORS * 512
+BOOT_PFA_ADDR       equ KERNEL_ADDR + KERNEL_MAX_SIZE   ; 0x3800
+BOOT_PFA_MAX_SIZE   equ 0x4000          ; 16 KB, stays below 0x7C00
+BOOT_INFO_ADDR      equ 0x500
+
 
 start:
     cli
@@ -95,7 +101,18 @@ pm_start:
     mov ss, ax
     mov esp, 0x90000
 
+    ; reserve and clear the boot page frame allocator
+    mov edi, BOOT_PFA_ADDR
+    mov ecx, BOOT_PFA_MAX_SIZE
+    xor eax, eax
+    rep stosb
+
+    ; save kernel and boot PFA locations for the kernel
+    mov dword [BOOT_INFO_ADDR], KERNEL_ADDR
+    mov dword [BOOT_INFO_ADDR + 4], BOOT_PFA_ADDR
+
     jmp KERNEL_ADDR                 ; hand over to the kernel
+
 
 times 510 - ($ - $$) db 0
 dw 0xAA55

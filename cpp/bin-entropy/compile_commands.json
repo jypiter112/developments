@@ -1,0 +1,47 @@
+[
+  {
+    "file": "src/target.cpp",
+    "arguments": [
+      "/usr/sbin/g++",
+      "-std=c++23",
+      "-Wall",
+      "-Wextra",
+      "-O2",
+      "src/target.cpp",
+      "-o",
+      "bin/target"
+    ],
+    "directory": "/home/admin/develop/cpp/bin-entropy",
+    "output": "bin/target"
+  },
+  {
+    "file": "src/entropy_check.cpp",
+    "arguments": [
+      "/usr/sbin/g++",
+      "-std=c++23",
+      "-Wall",
+      "-Wextra",
+      "-O2",
+      "src/entropy_check.cpp",
+      "-o",
+      "bin/entropy_check"
+    ],
+    "directory": "/home/admin/develop/cpp/bin-entropy",
+    "output": "bin/entropy_check"
+  },
+  {
+    "file": "src/crypt.cpp",
+    "arguments": [
+      "/usr/sbin/g++",
+      "-std=c++23",
+      "-Wall",
+      "-Wextra",
+      "-O2",
+      "src/crypt.cpp",
+      "-o",
+      "bin/crypt"
+    ],
+    "directory": "/home/admin/develop/cpp/bin-entropy",
+    "output": "bin/crypt"
+  }
+]
