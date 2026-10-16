@@ -128,32 +128,6 @@ void khandle_input(const char *input) {
 // Memory management
 // Move to mem.h in the future
 
-
-/*
-* Function: copies n bytes from src to dest
-* src lib/klib.c
-* 
-* @param dest: destination pointer
-* @param src: source pointer
-* @param n: number of bytes to copy
-* 
-* @except: returns 0
-*/
-void *kmemcpy(void *dest, const void *src, size_t n){
-  if(dest == 0 || src == 0 || n == 0){
-    return 0;
-  }
-
-  char* d = (char*)dest;
-  const char* s = (const char*)src;
-
-  // forward copy
-  for(size_t i = 0; i < n; i++){
-    d[i] = s[i];
-  }
-  return dest;
-}
-
 void khlt(){
   __asm__ volatile("hlt");
 }
