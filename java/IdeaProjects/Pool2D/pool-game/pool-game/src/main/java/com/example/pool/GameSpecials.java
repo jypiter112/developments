@@ -20,19 +20,9 @@ import java.util.List;
 import java.util.function.Function;
 
 public class GameSpecials extends GamePanel {
-    private boolean tigerMoveActive = false;
-    private long tigerMoveStartnanos;
-    // finals
-    public static final float TIGER_DISPLAY_TIME = 2.0f; // seconds
 
     public GameSpecials(){
-        this.tigerMoveStartnanos = 0;
-        this.tigerMoveActive = false;
     }
-    public boolean isTigerMoveActive() { return this.tigerMoveActive; }
-    public void setTigerMove(boolean newValue) { this.tigerMoveActive = newValue;}
-    public void setTigerMoveStartnanos(long nanos){ this.tigerMoveStartnanos = nanos;}
-    public long getTigerMoveStartnanos() { return this.tigerMoveStartnanos;}
     // Draws tiger move, doesnt check anything
     public void drawTigerMove(Graphics g){
         double[] tableDimensions = getTableDimensions();

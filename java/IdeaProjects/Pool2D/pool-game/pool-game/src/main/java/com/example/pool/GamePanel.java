@@ -44,12 +44,10 @@ public class GamePanel extends JPanel {
 
     private long lastNanos;
     private final Timer timer;
-    GameSpecials gameSpecials;
 
     public double[] getTableDimensions(){ return new double[]{ Table.WIDTH, Table.HEIGHT}; }
 
     public GamePanel() {
-        this.gameSpecials = new GameSpecials();
         setPreferredSize(new Dimension((int) (Table.WIDTH + 2 * RAIL),
                 (int) (Table.HEIGHT + 2 * RAIL) + HUD_HEIGHT));
         setBackground(new Color(30, 30, 34));
@@ -77,11 +75,6 @@ public class GamePanel extends JPanel {
                     charging = true;
                     chargeStartNanos = System.nanoTime();
                     power = 0;
-                }
-                // tigerMoveLogic
-                if(e.getKeyCode() == KeyEvent.VK_1 && !gameSpecials.isTigerMoveActive()) {
-                    gameSpecials.setTigerMove(true);
-                    gameSpecials.setTigerMoveStartnanos(System.nanoTime());
                 }
             }
 
@@ -173,17 +166,6 @@ public class GamePanel extends JPanel {
             power = Math.min(1.0, held / CHARGE_SECONDS);
         }
 
-        // update tigermove bs
-        if(gameSpecials.isTigerMoveActive()){
-            double tigerElapsed = (now - gameSpecials.getTigerMoveStartnanos()) / 1e9;
-            // set to false if time elapsed
-            if(tigerElapsed >= GameSpecials.TIGER_DISPLAY_TIME){
-                gameSpecials.setTigerMove(false);
-                // do tiger move
-                destroyAllBalls();
-            }
-        }
-
         repaint();
     }
 
@@ -257,8 +239,6 @@ public class GamePanel extends JPanel {
         g.translate(-RAIL, -RAIL);
 
         drawHud(g);
-
-        if(gameSpecials.isTigerMoveActive()) gameSpecials.drawTigerMove(g);
 
         g.dispose();
     }
