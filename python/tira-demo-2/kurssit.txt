@@ -1,0 +1,27 @@
+# Tässä feikkidataa demotehtävää varten.
+# Kurssien nimet on aitoja, noppamäärät ja 
+# "Vaikeustaso" keksittyjä.
+
+Kurssi;Opintopisteitä;Vaikeustaso
+Tekoälyn perusteet;4;6
+Ohjelmoinnin harjoitustyö;5;7
+Johdatus tietotekniikkaan;5;3
+Tietojenkäsittelytieteen perusteet;6;5
+Ohjelmoinnin perusteet;5;4
+Olio-ohjelmoinnin perusteet;6;5
+Tietokantojen perusteet;5;5
+Tietorakenteet ja algoritmit;6;7
+Unix ja komentorivityökalut;3;3
+Olio-ohjelmoinnin jatkokurssi;5;6
+Ohjelmistotuotannon peruskurssi;5;5
+Tekoälyn menetelmät;6;7
+Tietorakenteiden ja algoritmien jatkokurssi;6;8
+Tietoverkkotekniikat;5;4
+Tietojenkäsittelytieteen seminaari;5;4
+Projekti I, tietojenkäsittelytiede;5;5
+Projekti II, tietojenkäsittelytiede;5;6
+Mentorointi, tietojenkäsittelytiede;4;3
+Matematiikan peruskurssi 1;5;6
+Johdatus lineaarialgebraan;5;6
+Ruotsin kieli: Teknillinen tiedekunta, kirjallinen taito;3;10
+Ruotsin kieli: Teknillinen tiedekunta, suullinen taito;3;10
