@@ -4,6 +4,42 @@ class FileType(Enum):
     FILE = 1
     FOLDER = 2
 
+class FilePermissions(Enum):
+    READ = 1
+    WRITE = 2
+    EXECUTE = 3
+    ROOT = 5
+    MODIFIABLE = 6
+    HIDDEN = 7
+
+class FileSystem:
+    def __init__(self):
+        self.root = Folder("root") 
+
+def bin_walk(folder, depth=0):
+    if folder.type != FileType.FOLDER:
+        return 
+    for child in folder.children:
+        # printing logic
+        if depth == 0:
+            print(child)
+        else:
+            print("-"*depth + f"{child}")
+        if child.type == FileType.FOLDER:
+            depth += 1
+            bin_walk(child, depth)
+
+def find(folder, name):
+    if folder.type != FileType.FOLDER:
+        return None
+    for child in folder.children:
+        if child.name == name:
+            return child
+        if child.type == FileType.FOLDER:
+            result = find(child, name)
+            if result is not None:
+                return result
+    return None
 class Node:
     def __init__(self, data):
         self.data = data
@@ -34,25 +70,6 @@ class Folder(Object):
                 return child
         return None
 
-def bin_walk(folder):
-    if folder.type != FileType.FOLDER:
-        return 
-    for child in folder.children:
-        print(child)
-        if child.type == FileType.FOLDER:
-            bin_walk(child)
-
-def find(folder, name):
-    if folder.type != FileType.FOLDER:
-        return None
-    for child in folder.children:
-        if child.name == name:
-            return child
-        if child.type == FileType.FOLDER:
-            result = find(child, name)
-            if result is not None:
-                return result
-    return None
 
 def create_testroot():
     root = Folder("root")
